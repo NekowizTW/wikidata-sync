@@ -9,6 +9,7 @@ import { Listr } from 'listr2'
 import { getTargetDataPath } from '../env.js'
 import skill_parser from './data_scripts/skillparser/cardBase_skillParser.js'
 import skill_mapper from './data_scripts/skillmapper.js'
+import crystal_terms from './data_scripts/crystalTerms.js'
 
 const urlBase = 'https://nekowiz.fandom.com/zh/api.php'
 const queryParamsGap = {
@@ -554,7 +555,10 @@ const tasks = new Listr([
         count: chunkedCards.length,
         Senzai,
       }, task)
-      await writeJSON('exCard', data_deck.exCards, task)
+      // NOTE: searchTerms on each exCard and crystalTerms.json feed cardFinder's crystal search
+      const { exCards, catalog } = crystal_terms(data_deck.exCards, Senzai)
+      await writeJSON('exCard', exCards, task)
+      await writeJSON('crystalTerms', catalog, task)
       await Promise.all(
         ['Senzai', 'Answer', 'Special', 'Answer2', 'Special2', 'EXAS'].map(async typeOfSkill => {
           await writeJSON(`${typeOfSkill}Skill`, data_deck[typeOfSkill], task)

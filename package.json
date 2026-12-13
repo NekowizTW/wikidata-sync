@@ -6,7 +6,8 @@
   "main": "crawler.js",
   "scripts": {
     "test": "node crawler.js",
-    "cardBase": "node crawler/cards/cardBase.js"
+    "cardBase": "node crawler/cards/cardBase.js",
+    "crystalTerms:check": "node crawler/cards/data_scripts/crystalTermsCheck.js"
   },
   "keywords": [],
   "author": "",
