@@ -10,6 +10,7 @@ import { getTargetDataPath } from '../env.js'
 import skill_parser from './data_scripts/skillparser/cardBase_skillParser.js'
 import skill_mapper from './data_scripts/skillmapper.js'
 import crystal_terms from './data_scripts/crystalTerms.js'
+import senzai_mapper from './data_scripts/senzaiMapper.js'
 
 const urlBase = 'https://nekowiz.fandom.com/zh/api.php'
 const queryParamsGap = {
@@ -542,6 +543,8 @@ const tasks = new Listr([
     title: 'Writing JSON Files',
     task: async (ctx, task) => {
       const chunkSize = 5000
+      // NOTE: cardFinder reads Senzai from cardData.json, so both it and SenzaiSkill.json get the added fields
+      data_deck.Senzai = senzai_mapper(data_deck.Senzai)
       const { card, Senzai } = skill_mapper(data_deck)
       const chunkedCards = splitArrayChunks(card, chunkSize)
       await Promise.all(

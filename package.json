@@ -7,7 +7,8 @@
   "scripts": {
     "test": "node crawler.js",
     "cardBase": "node crawler/cards/cardBase.js",
-    "crystalTerms:check": "node crawler/cards/data_scripts/crystalTermsCheck.js"
+    "crystalTerms:check": "node crawler/cards/data_scripts/crystalTermsCheck.js",
+    "senzaiEffects:check": "node crawler/cards/data_scripts/senzaiEffectsCheck.js"
   },
   "keywords": [],
   "author": "",
